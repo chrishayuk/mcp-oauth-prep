@@ -1,22 +1,6 @@
 import asyncio
 import uuid
-import json
-from chuk_mcp_client_oauth import OAuthHandler
-
-def parse_sse_response(response_text: str) -> dict:
-    """Parse Server-Sent Events (SSE) response format."""
-    lines = response_text.strip().split('\n')
-    data_lines = []
-
-    for line in lines:
-        if line.startswith('data: '):
-            data_lines.append(line[6:])  # Remove 'data: ' prefix
-
-    if data_lines:
-        json_str = ''.join(data_lines)
-        return json.loads(json_str)
-
-    raise ValueError("No data found in SSE response")
+from chuk_mcp_client_oauth import OAuthHandler, parse_sse_json
 
 async def list_notion_tools():
     """Complete example: Authenticate and list Notion MCP tools."""
@@ -99,7 +83,7 @@ async def list_notion_tools():
     # Parse SSE response
     content_type = tools_response.headers.get('content-type', '')
     if 'text/event-stream' in content_type:
-        data = parse_sse_response(tools_response.text)
+        data = parse_sse_json(tools_response.text.strip().splitlines())
     else:
         data = tools_response.json()
 

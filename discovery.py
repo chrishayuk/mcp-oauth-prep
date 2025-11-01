@@ -3,7 +3,7 @@ from chuk_mcp_client_oauth import MCPOAuthClient
 
 async def discover_endpoints():
     client = MCPOAuthClient(
-        server_url="https://mcp.notion.com",
+        server_url="https://mcp.notion.com/mcp",
         redirect_uri="http://localhost:8080/callback"
     )
 

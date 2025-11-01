@@ -18,7 +18,7 @@ async def main():
 
     # You can verify this in Keychain Access app:
     # 1. Open Keychain Access
-    # 2. Search for "chuk_oauth"
-    # 3. You'll see "chuk_oauth_notion-mcp" entry
+    # 2. Search for "chuk-oauth"
+    # 3. You'll see "notion-mcp" entry under the "chuk-oauth" service
 
 asyncio.run(main())
