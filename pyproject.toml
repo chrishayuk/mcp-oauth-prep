@@ -7,4 +7,5 @@ requires-python = ">=3.11"
 dependencies = [
     "chuk-mcp>=0.8.1",
     "chuk-mcp-client-oauth>=0.3.1",
+    "chuk-tool-processor>=0.9.7",
 ]
